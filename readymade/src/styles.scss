@@ -1,0 +1,60 @@
+
+:root {
+  --void: #00000a;
+  --deep: #020210;
+  --panel: #06061a;
+  --surface: #0c0c28;
+  --lift: #12123a;
+  --border: rgba(0, 255, 200, 0.12);
+  --border-hot: rgba(0, 255, 200, 0.4);
+  --cyan: #00ffc8;
+  --cyan-dim: rgba(0, 255, 200, 0.15);
+  --cyan-glow: rgba(0, 255, 200, 0.6);
+  --magenta: #ff0080;
+  --mag-dim: rgba(255, 0, 128, 0.15);
+  --orange: #ff6b00;
+  --text: #e0e8ff;
+  --muted: #4a5080;
+  --soft: #8899cc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--void);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,255,200,0.007) 2px,
+    rgba(0,255,200,0.007) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,200,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,200,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--border-hot); }

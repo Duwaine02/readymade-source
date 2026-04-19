@@ -1,0 +1,24 @@
+{
+  "name": "ReadyMade — Launch Your Site Today",
+  "short_name": "ReadyMade",
+  "description": "Buy ready-made websites & PWAs. One click to go live. Free domain included.",
+  "theme_color": "#00ffc8",
+  "background_color": "#00000a",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    { "src": "icons/icon-72x72.png", "sizes": "72x72", "type": "image/png", "purpose": "maskable any" },
+    { "src": "icons/icon-96x96.png", "sizes": "96x96", "type": "image/png", "purpose": "maskable any" },
+    { "src": "icons/icon-128x128.png", "sizes": "128x128", "type": "image/png", "purpose": "maskable any" },
+    { "src": "icons/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable any" },
+    { "src": "icons/icon-384x384.png", "sizes": "384x384", "type": "image/png", "purpose": "maskable any" },
+    { "src": "icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable any" }
+  ],
+  "shortcuts": [
+    { "name": "Browse Templates", "url": "/#marketplace", "icons": [{"src":"icons/icon-96x96.png","sizes":"96x96"}] },
+    { "name": "My Purchases", "url": "/dashboard", "icons": [{"src":"icons/icon-96x96.png","sizes":"96x96"}] }
+  ],
+  "categories": ["shopping", "productivity", "business"]
+}

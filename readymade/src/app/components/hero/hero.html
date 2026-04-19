@@ -1,0 +1,55 @@
+<section class="hero">
+  <canvas #canvas class="hero-canvas"></canvas>
+
+  <!-- Floating HUD elements -->
+  <div class="hud hud-tl">
+    <span class="hud-label">SYS.STATUS</span>
+    <span class="hud-val green">NOMINAL</span>
+  </div>
+  <div class="hud hud-tr">
+    <span class="hud-label">BUILD.VER</span>
+    <span class="hud-val">v4.2.0</span>
+  </div>
+
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span class="eb-dot"></span>
+      <span class="font-mono eb-text">READYMADE.SYS — MARKETPLACE_ONLINE</span>
+      <span class="eb-dot"></span>
+    </div>
+
+    <h1 class="hero-title glitch-wrap">
+      <span class="line1">BUY. DEPLOY.</span>
+      <span class="line2 typed-wrap">
+        <span class="typed">{{typed}}</span><span class="cursor-blink">_</span>
+      </span>
+    </h1>
+
+    <p class="hero-sub">
+      The first marketplace where every purchase<br>
+      comes with a <span class="accent">free domain</span> + <span class="accent">one-click deploy</span>.<br>
+      No devs. No drama. <span class="mag">60 seconds</span> to live.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn-primary-cyber" (click)="scrollTo('marketplace')" data-hover>
+        <span class="btn-icon">⬡</span>
+        <span>ENTER_MARKETPLACE</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="btn-ghost" (click)="scrollTo('how')" data-hover>
+        <span>HOW_IT_WORKS()</span>
+      </button>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="metric" *ngFor="let m of metrics">
+        <div class="metric-val font-mono">{{getCounterVal(m.key)}}{{m.suffix}}</div>
+        <div class="metric-label">{{m.label}}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom scan line -->
+  <div class="scan-bar"></div>
+</section>

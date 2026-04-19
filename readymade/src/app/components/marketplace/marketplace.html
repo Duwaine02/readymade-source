@@ -1,0 +1,38 @@
+<section id="marketplace" class="market-section">
+  <div class="section-container">
+    <div class="market-header">
+      <div>
+        <div class="section-eyebrow">ASSET_DATABASE — {{products.length}} RESULTS</div>
+        <h2 class="section-title">CHOOSE YOUR<br><span class="c">WEAPON</span></h2>
+      </div>
+      <div class="market-domain-promo">
+        <div class="promo-icon">🌐</div>
+        <div>
+          <div class="promo-title font-mono">FREE_DOMAIN_INCLUDED</div>
+          <div class="promo-sub">Every purchase ships with 1 free domain</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button
+        *ngFor="let f of filters"
+        class="filter-chip font-mono"
+        [class.active]="ps.activeFilter() === f.key"
+        (click)="ps.setFilter(f.key)"
+        data-hover>
+        <span class="chip-dot" *ngIf="ps.activeFilter() === f.key"></span>
+        {{f.label}}
+      </button>
+    </div>
+
+    <div class="products-grid">
+      <app-product-card
+        *ngFor="let p of products; trackBy: trackById"
+        [product]="p"
+        (click)="ps.openProduct(p)"
+        data-hover>
+      </app-product-card>
+    </div>
+  </div>
+</section>

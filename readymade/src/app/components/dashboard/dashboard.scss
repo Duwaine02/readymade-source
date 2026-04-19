@@ -1,0 +1,30 @@
+.dash-overlay { position: fixed; inset: 0; z-index: 6500; pointer-events: none; opacity: 0; transition: opacity 0.3s; &.open { pointer-events: all; opacity: 1; background: rgba(0,0,5,0.85); backdrop-filter: blur(8px); } }
+.dash-panel { position: absolute; top: 0; left: 0; bottom: 0; width: 560px; max-width: 100vw; background: var(--panel); border-right: 1px solid var(--border-hot); display: flex; flex-direction: column; transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); .dash-overlay.open & { transform: translateX(0); } }
+.dash-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; border-bottom: 1px solid var(--border); background: var(--surface); .dh-title { font-size: 13px; color: var(--cyan); letter-spacing: 2px; margin-bottom: 2px; } .dh-sub { font-size: 9px; color: var(--muted); letter-spacing: 3px; } }
+.dh-close { background: none; border: 1px solid var(--border); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 8px 14px; cursor: pointer; letter-spacing: 1px; transition: all 0.2s; &:hover { border-color: var(--magenta); color: var(--magenta); } }
+.dash-body { flex: 1; overflow-y: auto; padding: 24px 28px; display: flex; flex-direction: column; gap: 24px; }
+.dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; --s-color: #00ffc8; }
+.ds-card { background: var(--surface); padding: 16px 12px; text-align: center; border-bottom: 2px solid var(--s-color); .dsc-val { font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 4px; } .dsc-label { font-size: 8px; color: var(--muted); letter-spacing: 2px; } }
+.deploy-zone { background: var(--surface); border: 1px solid var(--border); padding: 20px; .dz-header { font-size: 9px; color: var(--cyan); letter-spacing: 3px; margin-bottom: 16px; } }
+.dz-terminal { background: var(--void); border: 1px solid var(--border); margin-bottom: 16px; }
+.dt-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--border); .dtb-dot { width: 8px; height: 8px; border-radius: 50%; } .dtb-url { font-size: 10px; color: var(--muted); margin-left: 8px; } }
+.dt-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.dtl { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 10px; transition: color 0.3s; .dtl-marker { width: 14px; flex-shrink: 0; } &.active { color: var(--soft); } &.current { color: var(--cyan); animation: pulse 1s infinite; } &.done:last-of-type { color: #00ff88; } }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.deployed-msg { color: var(--cyan) !important; margin-top: 4px; }
+.go-live-btn {
+  width: 100%; padding: 18px; background: transparent; border: 1px solid var(--cyan);
+  color: var(--cyan); font-size: 13px; font-weight: 700; letter-spacing: 3px; cursor: pointer;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  transition: all 0.3s; position: relative; overflow: hidden;
+  &::before { content: ''; position: absolute; inset: 0; background: var(--cyan); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; z-index: -1; }
+  &:hover:not(:disabled) { color: var(--void); &::before { transform: scaleX(1); } }
+  &:disabled { opacity: 0.7; cursor: not-allowed; }
+  &.deployed { border-color: #00ff88; color: #00ff88; animation: glowGreen 2s infinite; }
+  .glb-icon { font-size: 20px; }
+}
+@keyframes glowGreen { 0%,100%{box-shadow: 0 0 10px rgba(0,255,136,0.2)} 50%{box-shadow: 0 0 30px rgba(0,255,136,0.6)} }
+.dz-note { font-size: 10px; color: var(--muted); text-align: center; margin-top: 12px; letter-spacing: 1px; }
+.dash-empty { text-align: center; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; .de-icon { font-size: 48px; color: var(--muted); } .de-text { font-size: 12px; color: var(--cyan); letter-spacing: 3px; } .de-sub { font-size: 13px; color: var(--muted); } }
+.de-btn { background: transparent; border: 1px solid var(--cyan); color: var(--cyan); padding: 12px 28px; font-size: 11px; letter-spacing: 2px; cursor: pointer; transition: all 0.2s; &:hover { background: var(--cyan); color: var(--void); } }

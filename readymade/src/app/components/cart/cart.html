@@ -1,0 +1,52 @@
+<div class="cart-overlay" [class.open]="cs.isOpen()" (click)="$event.target === $event.currentTarget && cs.close()">
+  <div class="cart-panel">
+
+    <div class="cart-header">
+      <div class="ch-title font-mono">
+        <span class="ch-icon">⬡</span>
+        CART_BUFFER
+        <span class="ch-count">{{cs.count()}} ITEMS</span>
+      </div>
+      <button class="ch-close" (click)="cs.close()">✕</button>
+    </div>
+
+    <div class="cart-empty" *ngIf="cs.items().length === 0">
+      <div class="ce-icon">◎</div>
+      <div class="ce-text font-mono">CART_EMPTY</div>
+      <div class="ce-sub">Browse marketplace to add assets</div>
+    </div>
+
+    <div class="cart-items" *ngIf="cs.items().length > 0">
+      <div class="cart-item" *ngFor="let item of cs.items()">
+        <div class="ci-icon" [style.color]="item.product.color">{{item.product.icon}}</div>
+        <div class="ci-info">
+          <div class="ci-title font-mono">{{item.product.title}}</div>
+          <div class="ci-sub">{{item.product.subtitle}}</div>
+          <div class="ci-domain font-mono">+ FREE DOMAIN INCLUDED</div>
+        </div>
+        <div class="ci-right">
+          <div class="ci-price font-mono" [style.color]="item.product.color">${{item.product.price}}</div>
+          <button class="ci-remove" (click)="cs.remove(item.product.id)">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-footer" *ngIf="cs.items().length > 0">
+      <div class="cf-row">
+        <div class="cf-domains font-mono">
+          <span class="cfd-icon">🌐</span>
+          {{cs.count()}} FREE DOMAIN{{cs.count() > 1 ? 'S' : ''}} INCLUDED
+        </div>
+      </div>
+      <div class="cf-total">
+        <span class="cft-label font-mono">TOTAL</span>
+        <span class="cft-val font-mono">${{cs.total()}}</span>
+      </div>
+      <button class="cf-checkout font-mono" (click)="checkout()">
+        <span>⬇</span> CHECKOUT_&amp;_DOWNLOAD
+      </button>
+      <div class="cf-note font-mono">SSL ENCRYPTED · INSTANT DELIVERY · 30-DAY GUARANTEE</div>
+    </div>
+
+  </div>
+</div>

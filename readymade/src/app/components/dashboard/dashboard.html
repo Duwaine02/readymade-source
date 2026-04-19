@@ -1,0 +1,78 @@
+<div class="dash-overlay" [class.open]="isOpen()" (click)="$event.target === $event.currentTarget && toggle()">
+  <div class="dash-panel">
+
+    <div class="dash-header">
+      <div class="dh-info">
+        <div class="dh-title font-mono">▣ READYMADE_DASHBOARD</div>
+        <div class="dh-sub font-mono">YOUR_ASSETS &amp; DEPLOYMENTS</div>
+      </div>
+      <button class="dh-close" (click)="toggle()">✕ CLOSE</button>
+    </div>
+
+    <div class="dash-body">
+      <!-- Stats row -->
+      <div class="dash-stats">
+        <div class="ds-card" *ngFor="let s of [
+          {label:'PURCHASED', val:'0', color:'#00ffc8'},
+          {label:'DEPLOYED', val:'0', color:'#ff0080'},
+          {label:'DOMAINS', val:'0', color:'#a855f7'},
+          {label:'CART_ITEMS', val: cs.count().toString(), color:'#ff6b00'}
+        ]" [style.--s-color]="s.color">
+          <div class="dsc-val font-mono" [style.color]="s.color">{{s.val}}</div>
+          <div class="dsc-label font-mono">{{s.label}}</div>
+        </div>
+      </div>
+
+      <!-- One-click deploy showcase -->
+      <div class="deploy-zone">
+        <div class="dz-header font-mono">// ONE_CLICK_DEPLOY_ENGINE</div>
+
+        <div class="dz-terminal">
+          <div class="dt-bar">
+            <span class="dtb-dot" style="background:#ff5f56"></span>
+            <span class="dtb-dot" style="background:#ffbd2e"></span>
+            <span class="dtb-dot" style="background:#27c93f"></span>
+            <span class="dtb-url font-mono">readymade://deploy.engine</span>
+          </div>
+          <div class="dt-body font-mono">
+            <div class="dtl" *ngFor="let step of deploySteps; let i = index"
+                 [class.active]="deployStep() > i"
+                 [class.current]="deployStep() === i + 1 && deploying()"
+                 [class.done]="deployStep() > i + 1 || (deployStep() === i + 1 && deployed())">
+              <span class="dtl-marker">
+                {{ deployStep() > i ? (deployed() && i === 4 ? '●' : '✓') : (deployStep() === i && deploying() ? '▶' : '○') }}
+              </span>
+              {{ step }}
+            </div>
+            <div class="dtl deployed-msg" *ngIf="deployed()">
+              <span style="color: var(--cyan);">$</span> echo "https://yoursite.com" | open
+            </div>
+          </div>
+        </div>
+
+        <button class="go-live-btn font-mono"
+                (click)="startDeploy()"
+                [disabled]="deploying()"
+                [class.deployed]="deployed()">
+          <span class="glb-icon">{{ deployed() ? '●' : (deploying() ? '▶' : '⬡') }}</span>
+          {{ deployed() ? 'SITE_IS_LIVE ↗' : (deploying() ? 'DEPLOYING...' : 'EXECUTE_LAUNCH()') }}
+        </button>
+
+        <div class="dz-note font-mono" *ngIf="deployed()">
+          LIVE AT: <span style="color:var(--cyan)">https://yoursite.readymade.app</span>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="dash-empty" *ngIf="cs.count() === 0">
+        <div class="de-icon">◎</div>
+        <div class="de-text font-mono">NO_ASSETS_ACQUIRED</div>
+        <div class="de-sub">Purchase a template to unlock deployment</div>
+        <button class="de-btn font-mono" (click)="toggle(); $event.preventDefault()">
+          → BROWSE_MARKETPLACE
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

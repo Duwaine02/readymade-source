@@ -1,0 +1,50 @@
+<div class="pcard" [class.hovered]="hovered" (mouseenter)="hovered=true" (mouseleave)="hovered=false" [style.--card-color]="product.color">
+  <!-- Top accent line -->
+  <div class="card-accent-line"></div>
+
+  <!-- Badges -->
+  <div class="card-badges">
+    <span class="badge badge-new font-mono" *ngIf="product.new">NEW_BUILD</span>
+    <span class="badge badge-hot font-mono" *ngIf="product.popular">HOT_ASSET</span>
+    <span class="badge badge-sale font-mono" *ngIf="product.originalPrice">ON_SALE</span>
+  </div>
+
+  <!-- Preview area -->
+  <div class="card-preview" [style.background]="product.accentColor">
+    <div class="preview-icon" [style.color]="product.color">{{product.icon}}</div>
+    <div class="preview-tech">
+      <span class="tech-tag font-mono" *ngFor="let t of product.techStack">{{t}}</span>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="card-body">
+    <div class="card-meta font-mono">
+      <span class="meta-cat" [style.color]="product.color">{{product.category.toUpperCase()}}</span>
+      <span class="meta-sales">{{product.sales}} sold</span>
+    </div>
+
+    <div class="card-title font-display">{{product.title}}</div>
+    <div class="card-subtitle">{{product.subtitle}}</div>
+    <p class="card-desc">{{product.desc}}</p>
+
+    <div class="card-features">
+      <span class="feat font-mono" *ngFor="let f of product.features">// {{f}}</span>
+    </div>
+
+    <div class="card-footer">
+      <div class="price-block">
+        <span class="price-old font-mono" *ngIf="product.originalPrice">${{product.originalPrice}}</span>
+        <span class="price-main font-mono">${{product.price}}</span>
+        <span class="price-domain font-mono">+ FREE DOMAIN</span>
+      </div>
+      <button class="buy-btn" [style.border-color]="product.color" [style.color]="product.color">
+        BUY_NOW()
+      </button>
+    </div>
+  </div>
+
+  <!-- Hover corner decoration -->
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+</div>

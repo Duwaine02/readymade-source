@@ -1,0 +1,76 @@
+<div class="modal-overlay" [class.open]="ps.isModalOpen()" (click)="closeOnBg($event)">
+  <ng-container *ngIf="ps.selectedProduct() as p">
+  <div class="modal-panel">
+
+    <div class="modal-topbar">
+      <span class="tb-status font-mono">● LIVE_PREVIEW</span>
+      <span class="tb-title font-mono">ASSET_VIEWER — {{p.title}}</span>
+      <button class="tb-close font-mono" (click)="ps.closeModal()">✕ ESC</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-preview" [style.background]="p.accentColor">
+        <div class="mp-icon" [style.color]="p.color">{{p.icon}}</div>
+        <div class="mp-glow" [style.background]="p.color"></div>
+        <div class="mp-badges">
+          <span class="mpb font-mono" *ngIf="p.popular" style="color:var(--magenta);border-color:var(--magenta)">HOT</span>
+          <span class="mpb font-mono" *ngIf="p.new" style="color:var(--cyan);border-color:var(--cyan)">NEW</span>
+        </div>
+        <div class="mp-stats font-mono">
+          <span>★ {{p.rating}}</span>
+          <span>{{p.sales}} sold</span>
+        </div>
+      </div>
+
+      <div class="modal-info">
+        <div class="mi-cat font-mono" [style.color]="p.color">{{p.category.toUpperCase()}}_TEMPLATE</div>
+        <h2 class="mi-title font-mono">{{p.title}}</h2>
+        <div class="mi-sub">{{p.subtitle}}</div>
+        <p class="mi-desc">{{p.desc}}</p>
+
+        <div class="mi-features">
+          <div class="mif-label font-mono">// FEATURES</div>
+          <div class="mif-grid">
+            <div class="mif" *ngFor="let f of p.features" [style.border-color]="p.color + '33'">
+              <span [style.color]="p.color">◈</span> {{f}}
+            </div>
+          </div>
+        </div>
+
+        <div class="mi-stack">
+          <div class="mis-label font-mono">// TECH_STACK</div>
+          <div class="mis-tags">
+            <span class="mis-tag font-mono" *ngFor="let t of p.techStack">{{t}}</span>
+          </div>
+        </div>
+
+        <div class="mi-includes">
+          <div class="mis-label font-mono">// WHAT_YOU_GET</div>
+          <div class="mi-inc-grid">
+            <div class="mi-inc" *ngFor="let inc of ['Full source code','Free domain (1yr)','One-click deploy','SSL certificate','CDN hosting','12mo support']">
+              <span style="color:var(--cyan)">✓</span> {{inc}}
+            </div>
+          </div>
+        </div>
+
+        <div class="mi-footer">
+          <div class="mif-pricing">
+            <div class="mif-old font-mono" *ngIf="p.originalPrice">${{p.originalPrice}}</div>
+            <div class="mif-price font-mono" [style.color]="p.color">${{p.price}}</div>
+            <div class="mif-domain font-mono">+ 1 FREE DOMAIN</div>
+          </div>
+          <div class="mif-actions">
+            <button class="btn-cart font-mono" (click)="addToCart()" [style.border-color]="p.color" [style.color]="p.color">
+              ⬡ ADD_TO_CART
+            </button>
+            <button class="btn-preview font-mono" (click)="preview()">
+              ◉ LIVE_DEMO
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </ng-container>
+</div>

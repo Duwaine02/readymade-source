@@ -1,0 +1,39 @@
+<section id="how" class="how-section">
+  <div class="section-container">
+    <div class="section-eyebrow">PROTOCOL — SEQUENCE_00X</div>
+    <h2 class="section-title">EXECUTION<br><span class="accent">PROTOCOL</span></h2>
+    <p class="section-sub">Four deterministic steps from zero to live. No guesswork. No waitlists.</p>
+
+    <div class="steps-grid">
+      <div class="step-card reveal" #step
+           *ngFor="let s of steps_data; let i = index"
+           [style.animation-delay.ms]="i * 120">
+        <div class="step-tag font-mono" [style.color]="s.color">{{s.tag}}</div>
+        <div class="step-num font-mono">{{s.num}}</div>
+        <div class="step-icon" [style.color]="s.color">{{s.icon}}</div>
+        <div class="step-title font-display">{{s.title}}</div>
+        <div class="step-sub">{{s.sub}}</div>
+        <p class="step-desc">{{s.desc}}</p>
+        <div class="step-line" [style.background]="s.color"></div>
+      </div>
+    </div>
+
+    <!-- Live deploy visual -->
+    <div class="deploy-visual reveal" #step>
+      <div class="deploy-header font-mono">
+        <span class="dh-dot green"></span>
+        <span class="dh-dot yellow"></span>
+        <span class="dh-dot red"></span>
+        <span class="dh-title">readymade://deploy.terminal</span>
+      </div>
+      <div class="terminal-body font-mono">
+        <div class="t-line"><span class="t-prompt">$</span> rm deploy --site="yoursite.com" --ssl=auto</div>
+        <div class="t-line success">✓ Domain connected: yoursite.com</div>
+        <div class="t-line success">✓ SSL certificate issued</div>
+        <div class="t-line success">✓ CDN nodes activated (23 regions)</div>
+        <div class="t-line success">✓ Assets deployed</div>
+        <div class="t-line highlight">⚡ LIVE → https://yoursite.com</div>
+      </div>
+    </div>
+  </div>
+</section>

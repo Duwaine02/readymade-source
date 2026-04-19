@@ -1,0 +1,38 @@
+<div id="top">
+  <!-- Custom cursor (desktop only) -->
+  <div class="cursor cursor-ring" [style.left.px]="cx" [style.top.px]="cy" [class.hovering]="hovering"></div>
+  <div class="cursor cursor-dot" [style.left.px]="dx" [style.top.px]="dy"></div>
+
+  <!-- Navigation -->
+  <app-navbar></app-navbar>
+
+  <!-- Main content -->
+  <main>
+    <app-hero></app-hero>
+    <div class="neon-divider"></div>
+    <app-how-it-works></app-how-it-works>
+    <div class="neon-divider"></div>
+    <app-marketplace></app-marketplace>
+    <div class="neon-divider"></div>
+    <app-domain-checker></app-domain-checker>
+    <div class="neon-divider"></div>
+    <app-pricing></app-pricing>
+    <div class="neon-divider"></div>
+    <app-testimonials></app-testimonials>
+    <app-footer></app-footer>
+  </main>
+
+  <!-- Overlays -->
+  <app-product-modal></app-product-modal>
+  <app-cart></app-cart>
+  <app-dashboard></app-dashboard>
+  <app-install-prompt></app-install-prompt>
+
+  <!-- Toast notification -->
+  <div class="toast-wrap" *ngIf="toastMsg">
+    <div class="toast-cyber">
+      <span class="t-icon">{{toastIcon}}</span>
+      <span class="t-msg">{{toastMsg}}</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<section class="domain-section">
+  <div class="section-container">
+    <div class="domain-inner">
+
+      <div class="domain-left">
+        <div class="section-eyebrow">DNS_LOOKUP — DOMAIN_REGISTRY</div>
+        <h2 class="section-title">CLAIM YOUR<br><span style="color:var(--cyan)">FREE DOMAIN</span></h2>
+        <p class="section-sub">Every ReadyMade purchase includes one free domain for the first year. Check availability below.</p>
+        <div class="domain-perks">
+          <div class="dp" *ngFor="let p of ['Free with every purchase','Auto SSL (https://)', 'Connected in 3 clicks','Renews at $12/yr']">
+            <span class="dp-check">✓</span> {{p}}
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-right">
+        <div class="checker-panel panel">
+          <div class="cp-top font-mono">// DOMAIN_AVAILABILITY_SCANNER</div>
+          <div class="checker-input-row">
+            <input
+              [(ngModel)]="query"
+              class="domain-input font-mono"
+              placeholder="yourname"
+              (keyup.enter)="check()"
+              [disabled]="checking()"
+            />
+            <div class="di-suffix font-mono">.com</div>
+            <button class="check-btn font-mono" (click)="check()" [disabled]="checking()">
+              {{ checking() ? 'SCANNING...' : 'SCAN()' }}
+            </button>
+          </div>
+
+          <!-- Loading state -->
+          <div class="scanning-anim" *ngIf="checking()">
+            <div class="scan-line"></div>
+            <div class="scan-text font-mono">QUERYING_DNS_REGISTRY...</div>
+          </div>
+
+          <!-- Results -->
+          <div class="domain-results" *ngIf="searched() && !checking()">
+            <div class="dr-item" *ngFor="let r of results()" [class.available]="r.available" [class.taken]="!r.available">
+              <div class="dr-domain font-mono">{{r.domain}}</div>
+              <div class="dr-status font-mono" [class.avail]="r.available">
+                {{ r.available ? '✓ AVAILABLE' : '✕ TAKEN' }}
+              </div>
+              <div class="dr-price font-mono" *ngIf="r.available">
+                <span class="dr-free">FREE*</span>
+                <span class="dr-after">${{r.price}}/yr after</span>
+              </div>
+              <button class="dr-claim font-mono" *ngIf="r.available" (click)="claim(r)">CLAIM</button>
+            </div>
+            <div class="dr-note font-mono">* Free for 1 year with any template purchase</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

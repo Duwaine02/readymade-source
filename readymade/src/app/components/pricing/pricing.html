@@ -1,0 +1,32 @@
+<section id="pricing" class="pricing-section">
+  <div class="section-container">
+    <div class="section-eyebrow">TIER_SELECTION — CHOOSE_LOADOUT</div>
+    <h2 class="section-title">PRICING<br><span style="color:var(--cyan)">MATRIX</span></h2>
+    <p class="section-sub">One-time payments. Own your assets forever. No subscriptions. No surprises.</p>
+
+    <div class="plans-grid">
+      <div class="plan-card" *ngFor="let p of plans" [class.hot]="p.hot" [style.--plan-color]="p.color">
+        <div class="plan-hot-tag font-mono" *ngIf="p.hot">⭐ RECOMMENDED_CONFIG</div>
+        <div class="plan-id font-mono">TIER::{{p.id}}</div>
+        <div class="plan-price font-mono">
+          <span class="pp-dollar">$</span>{{p.price}}
+          <span class="pp-period">{{p.period}}</span>
+        </div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li *ngFor="let f of p.features">
+            <span class="pf-check">✓</span> {{f}}
+          </li>
+        </ul>
+        <button class="plan-cta font-mono" (click)="toast('// ' + p.id + ' PLAN SELECTED — proceeding...')" data-hover>
+          {{p.cta}}()
+        </button>
+      </div>
+    </div>
+
+    <div class="pricing-note font-mono">
+      <span class="pn-label">// NOTE:</span>
+      All plans include 1 free domain claim token. Additional domains: $12/yr. Hosting from $6/mo optional.
+    </div>
+  </div>
+</section>

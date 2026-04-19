@@ -1,0 +1,50 @@
+<nav [class.scrolled]="scrolled()">
+  <div class="nav-inner">
+
+    <div class="logo" (click)="scrollTo('top')" data-hover>
+      <span class="logo-bracket">[</span>
+      <span class="logo-rm">RM</span>
+      <span class="logo-bracket">]</span>
+      <span class="logo-full">READYMADE</span>
+    </div>
+
+    <div class="nav-sys">
+      <span class="sys-time font-mono">{{time()}}</span>
+      <span class="sys-dot"></span>
+      <span class="sys-status font-mono">SYS::ONLINE</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><button (click)="scrollTo('how')" data-hover>// HOW</button></li>
+      <li><button (click)="scrollTo('marketplace')" data-hover>// MARKET</button></li>
+      <li><button (click)="scrollTo('pricing')" data-hover>// PRICING</button></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="cart-btn" (click)="cs.toggle()" data-hover title="Cart">
+        <span class="cart-icon">⬡</span>
+        <span class="cart-badge font-mono" *ngIf="cs.count() > 0">{{cs.count()}}</span>
+      </button>
+      <button class="dash-btn" (click)="scrollTo('marketplace')" data-hover>
+        LAUNCH_NOW()
+      </button>
+      <button class="ham" (click)="mobileOpen.set(!mobileOpen())" data-hover>
+        <span [class.rot1]="mobileOpen()"></span>
+        <span [class.hide]="mobileOpen()"></span>
+        <span [class.rot2]="mobileOpen()"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" [class.open]="mobileOpen()">
+    <button (click)="scrollTo('how')">// HOW_IT_WORKS</button>
+    <button (click)="scrollTo('marketplace')">// MARKETPLACE</button>
+    <button (click)="scrollTo('pricing')">// PRICING</button>
+    <button (click)="cs.toggle(); mobileOpen.set(false)" class="m-cart">
+      ⬡ CART ({{cs.count()}})
+    </button>
+    <button (click)="scrollTo('marketplace'); mobileOpen.set(false)" class="m-launch">
+      LAUNCH_NOW()
+    </button>
+  </div>
+</nav>

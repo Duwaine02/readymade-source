@@ -1,0 +1,21 @@
+<section class="testi-section">
+  <div class="section-container">
+    <div class="section-eyebrow">USER_LOGS — VERIFIED_REVIEWS</div>
+    <h2 class="section-title">FIELD<br><span style="color:var(--cyan)">REPORTS</span></h2>
+
+    <div class="testi-grid">
+      <div class="testi-card" *ngFor="let r of reviews" [style.--r-color]="r.color">
+        <div class="tc-top">
+          <div class="tc-avatar" [style.color]="r.color" [style.border-color]="r.color + '44'">{{r.init}}</div>
+          <div>
+            <div class="tc-handle font-mono" [style.color]="r.color">{{r.handle}}</div>
+            <div class="tc-role">{{r.role}}</div>
+          </div>
+          <div class="tc-stars">★★★★★</div>
+        </div>
+        <div class="tc-quote">"{{r.text}}"</div>
+        <div class="tc-line" [style.background]="r.color"></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+<div class="install-bar" [class.visible]="visible && pwa.canInstall()">
+  <div class="ib-inner">
+    <div class="ib-left">
+      <div class="ib-icon">◈</div>
+      <div>
+        <div class="ib-title font-mono">INSTALL_READYMADE</div>
+        <div class="ib-sub">Add to home screen for the full app experience</div>
+      </div>
+    </div>
+    <div class="ib-actions">
+      <button class="ib-install font-mono" (click)="install()">+ INSTALL</button>
+      <button class="ib-dismiss" (click)="dismiss()">✕</button>
+    </div>
+  </div>
+</div>
